@@ -25,6 +25,8 @@
     --skip: #8a5a00;
     --skip-soft: #f4e6c4;
     --credits: #3b4a7a;
+    --outro: #7b3a8c;
+    --outro-soft: #eddff1;
     --credits-soft: #dde2f2;
     --check: #1f1c17;
     --check-ink: #fbf8f2;
@@ -55,6 +57,8 @@
       --skip: #e2b04a;
       --skip-soft: #33290f;
       --credits: #9fb0e6;
+      --outro: #d39be3;
+      --outro-soft: #2e1f33;
       --credits-soft: #1f2436;
       --check: #ece6da;
       --check-ink: #141311;
@@ -185,6 +189,9 @@
   .tag.skip { background: var(--skip-soft); color: var(--skip); }
   .tag.credits { background: var(--credits-soft); color: var(--credits); }
   .tag svg { width: 12px; height: 12px; flex: none; }
+  .tag.outro { background: var(--outro-soft); color: var(--outro); text-decoration: none; }
+  a.tag.outro:hover { background: var(--outro); color: #fff; }
+  a.tag.outro:focus-visible { outline: 2px solid var(--outro); outline-offset: 2px; }
 
   /* ---------- seasons ---------- */
   section.season { margin-top: 40px; }
@@ -340,6 +347,7 @@
       <span class="tag person">In person</span>
       <span class="tag skip">Skip intro</span>
       <span class="tag credits">Watch credits</span>
+      <span class="tag outro">Outro</span>
       <span class="tag gold">Top 100</span>
     </div>
   </nav>
@@ -416,6 +424,12 @@ const SKIPS = {
 
 const CREDITS_EPISODE = "S3E12";
 
+// Outro songs to watch after the episode (opens in a new tab)
+const OUTROS = {
+  "S3E11": "https://youtu.be/cGBk7edLp_E",
+  "S3E12": "https://youtu.be/Eq10RTSXYyc",
+};
+
 
 // Rank on IMDb's "TOP 100 Best Rated Episodes Of All Time" list (imdb.com/list/ls561057724)
 const TOP100 = {
@@ -436,6 +450,7 @@ const ICON = {
   star: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.4 3.8 13.8l1-4.6L1.3 6l4.7-.5z"/></svg>',
   people: '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="5" r="2.3"/><circle cx="11" cy="5.5" r="2"/><path d="M1 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4z"/><path d="M10.5 13.5c0-1.5-.5-2.7-1.4-3.5.6-.3 1.2-.5 1.9-.5 2.1 0 4 1.3 4 4z"/></svg>',
   skip: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 3l6 5-6 5zM8 3l6 5-6 5z"/></svg>',
+  play: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>',
   credits: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4h10M5 7.5h6M4 11h8"/></svg>',
 };
 
@@ -503,6 +518,7 @@ function episodeRow(ep) {
       : `<span class="skip-detail">At <b>${fmtTC(sk.at)}</b> → jump to <b>${fmtTC(sk.to)}</b></span>`);
   }
   if (ep.code === CREDITS_EPISODE) tags.push(`<span class="tag credits">${ICON.credits}Stay through the credits</span>`);
+  if (OUTROS[ep.code]) tags.push(`<a class="tag outro" href="${OUTROS[ep.code]}" target="_blank" rel="noopener">${ICON.play}Watch outro</a>`);
   if (RUNTIME_OVERRIDE[ep.code]) tags.push(`<span class="skip-detail">Feature-length</span>`);
 
   const checks = VIEWERS.map(v => `
